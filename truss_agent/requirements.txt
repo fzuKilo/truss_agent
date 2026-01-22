@@ -1,0 +1,34 @@
+# LangGraph and LangChain dependencies
+langgraph>=0.0.20
+langchain>=0.1.0
+langchain-core>=0.1.0
+
+# LLM providers (uncomment the one you need)
+# For DeepSeek
+# openai>=1.0.0  # DeepSeek uses OpenAI-compatible API
+
+# For Tongyi Qianwen (通义千问)
+# dashscope>=1.14.0
+
+# Core dependencies
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+
+# Existing tool dependencies
+pywin32>=306  # For AutoCAD automation
+
+# Data processing
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Utilities
+typing-extensions>=4.5.0
+
+# MCP support (Phase 4)
+mcp>=1.0.0
+langchain-mcp-adapters>=0.1.0
+
+# FastAPI server (Phase 8 - AutoCAD Plugin Backend)
+fastapi>=0.104.0
+uvicorn>=0.24.0
+pydantic>=2.0.0

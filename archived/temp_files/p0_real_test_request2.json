@@ -1,0 +1,5 @@
+{
+  "query": "设计一个24米跨12米宽的3D网架，高度3600mm，荷载5000N每平方米，材料Q235",
+  "mode": "nlu",
+  "test_scenario": "P0_deadlock_reproduction"
+}

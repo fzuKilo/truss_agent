@@ -1,0 +1,1 @@
+{"detail":[{"type":"missing","loc":["body","query"],"msg":"Field required","input":{"mode":"params","truss_params":{"truss_type":"plane","span":12000,"height":2000,"segments":8,"vertical_load":240000,"section":{"area":2000},"material":{"elastic_modulus":206000,"yield_strength":215}},"options":{"skip_cad_generation":false}}}]}

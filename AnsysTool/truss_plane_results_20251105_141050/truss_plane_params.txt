@@ -1,0 +1,18 @@
+桁架模型参数:
+============================================================
+truss_type: plane
+num_bays: 6
+bay_width: 500.0
+height: 800.0
+material: steel
+E: 200000
+v: 0.3
+density: 7850
+area: 400.0
+load_magnitude: 10000.0
+use_default_bc: True
+
+边界条件: 使用默认设置
+  左端: 固定支座
+  右端: 滚动支座-X向
+  平面约束: 所有节点Z向约束

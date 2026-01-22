@@ -1,0 +1,71 @@
+{
+  "test_campaign": "DQS数据收集测试",
+  "purpose": "收集不同场景下的DQS评分数据，验证评分系统权重合理性",
+  "test_date": "2025-11-30",
+  "scenarios": [
+    {
+      "id": "scenario_1",
+      "name": "小跨度2D桁架",
+      "description": "常规办公楼屋顶桁架",
+      "query": "设计一个12米跨的2D桁架，高度1500mm，荷载4000N每平方米，材料Q235",
+      "expected_challenges": "小跨度，刚度容易满足",
+      "mode": "nlu"
+    },
+    {
+      "id": "scenario_2",
+      "name": "中跨度2D桁架",
+      "description": "工业厂房桁架",
+      "query": "设计一个18米跨的2D桁架，高度2400mm，荷载6000N每平方米，材料Q235",
+      "expected_challenges": "中等难度，平衡强度和刚度",
+      "mode": "nlu"
+    },
+    {
+      "id": "scenario_3",
+      "name": "大跨度2D桁架",
+      "description": "体育馆大跨度桁架",
+      "query": "设计一个30米跨的2D桁架，高度4000mm，荷载5000N每平方米，材料Q345",
+      "expected_challenges": "大跨度，挠度是主要问题",
+      "mode": "nlu"
+    },
+    {
+      "id": "scenario_4",
+      "name": "小型3D网架",
+      "description": "小型建筑网架",
+      "query": "设计一个12米跨12米宽的3D网架，高度1800mm，荷载3000N每平方米，材料Q235",
+      "expected_challenges": "3D网架，需要平衡双向刚度",
+      "mode": "nlu"
+    },
+    {
+      "id": "scenario_5",
+      "name": "中型3D网架",
+      "description": "中型展览馆网架",
+      "query": "设计一个18米跨15米宽的3D网架，高度2700mm，荷载5000N每平方米，材料Q235",
+      "expected_challenges": "非正方形网架，双向跨度不等",
+      "mode": "nlu"
+    },
+    {
+      "id": "scenario_6",
+      "name": "大型3D网架",
+      "description": "大型体育馆网架",
+      "query": "设计一个30米跨20米宽的3D网架，高度4500mm，荷载6000N每平方米，材料Q345",
+      "expected_challenges": "大型网架，高跨比约束和挠度控制",
+      "mode": "nlu"
+    },
+    {
+      "id": "scenario_7",
+      "name": "重荷载2D桁架",
+      "description": "重型设备厂房",
+      "query": "设计一个20米跨的2D桁架，高度3000mm，荷载10000N每平方米，材料Q345",
+      "expected_challenges": "重荷载，强度和截面积是关键",
+      "mode": "nlu"
+    },
+    {
+      "id": "scenario_8",
+      "name": "轻荷载3D网架",
+      "description": "轻型遮阳棚网架",
+      "query": "设计一个15米跨10米宽的3D网架，高度2000mm，荷载2000N每平方米，材料Q235",
+      "expected_challenges": "轻荷载，经济性优化空间大",
+      "mode": "nlu"
+    }
+  ]
+}

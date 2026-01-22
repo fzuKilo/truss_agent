@@ -1,0 +1,34 @@
+---
+config:
+  flowchart:
+    curve: linear
+  theme: base
+  look: neo
+  layout: elk
+---
+flowchart TB
+    __start__(["<p>__start__</p>"]) -.-> ansys_analysis("ansys_analysis") & nlu("nlu")
+    ansys_analysis -. &nbsp;error&nbsp; .-> __end__(["<p>__end__</p>"])
+    ansys_analysis -. &nbsp;diagnose&nbsp; .-> diagnosis("diagnosis")
+    ansys_analysis -. &nbsp;validate&nbsp; .-> result_validation("result_validation")
+    cad_generation("cad_generation") -. &nbsp;error&nbsp; .-> __end__
+    diagnosis -. &nbsp;end&nbsp; .-> __end__
+    diagnosis -. &nbsp;analyze&nbsp; .-> ansys_analysis
+    diagnosis -. &nbsp;generate_cad&nbsp; .-> cad_generation
+    diagnosis -. &nbsp;optimize&nbsp; .-> optimization("optimization")
+    nlu -. &nbsp;error&nbsp; .-> __end__
+    nlu -. &nbsp;analyze&nbsp; .-> ansys_analysis
+    nlu -. &nbsp;validate_parameters&nbsp; .-> parameter_validation("parameter_validation")
+    optimization -. &nbsp;error&nbsp; .-> __end__
+    optimization -. &nbsp;analyze&nbsp; .-> ansys_analysis
+    optimization -. &nbsp;generate_cad&nbsp; .-> cad_generation
+    parameter_validation -. &nbsp;error&nbsp; .-> __end__
+    parameter_validation -. &nbsp;analyze&nbsp; .-> ansys_analysis
+    result_validation -. &nbsp;error&nbsp; .-> __end__
+    result_validation -. &nbsp;generate_cad&nbsp; .-> cad_generation
+
+     __start__:::first
+     __end__:::last
+    classDef default fill:#f2f0ff,line-height:1.2
+    classDef first fill-opacity:0
+    classDef last fill:#bfb6fc

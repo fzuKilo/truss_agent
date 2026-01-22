@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "c:\Users\Lin\Desktop\test\CADTool\run_gb_standard_all.py", line 14, in <module>
+    from autocad_automation import AutoCADConnector
+  File "c:\Users\Lin\Desktop\test\CADTool\autocad_automation.py", line 6, in <module>
+    import win32com.client
+ModuleNotFoundError: No module named 'win32com'

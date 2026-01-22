@@ -1,0 +1,16 @@
+# CADTool 项目依赖库
+# 用于AutoCAD桁架图纸自动生成程序
+# Python版本要求: Python 3.7+
+
+# Windows COM自动化库 (用于控制AutoCAD)
+pywin32>=305
+
+# 注意事项:
+# 1. 本程序仅支持Windows系统
+# 2. 需要安装AutoCAD (支持COM自动化的版本)
+# 3. Python标准库已包含的模块(无需安装):
+#    - os
+#    - sys
+#    - datetime
+#    - time
+#    - math

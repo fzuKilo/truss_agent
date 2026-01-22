@@ -1,0 +1,88 @@
+================================================================================
+  DQS数据收集测试
+================================================================================
+测试日期: 2025-11-30
+测试目的: 收集不同场景下的DQS评分数据，验证评分系统权重合理性
+总场景数: 8
+================================================================================
+
+[1/8] 测试场景: 小跨度2D桁架
+  描述: 常规办公楼屋顶桁架
+  查询: 设计一个12米跨的2D桁架，高度1500mm，荷载4000N每平方米，材料Q235
+  预期挑战: 小跨度，刚度容易满足
+  [INFO] 发送请求到API...
+  [OK] 测试完成 (耗时: 152.6秒)
+  [OK] 响应已保存: C:\Users\86177\Desktop\3D Truss Agent3.0\truss_agent\dqs_test_results\scenario_scenario_1_response.json
+  [STATUS] success: Design completed successfully
+
+[2/8] 测试场景: 中跨度2D桁架
+  描述: 工业厂房桁架
+  查询: 设计一个18米跨的2D桁架，高度2400mm，荷载6000N每平方米，材料Q235
+  预期挑战: 中等难度，平衡强度和刚度
+  [INFO] 发送请求到API...
+  [OK] 测试完成 (耗时: 180.7秒)
+  [OK] 响应已保存: C:\Users\86177\Desktop\3D Truss Agent3.0\truss_agent\dqs_test_results\scenario_scenario_2_response.json
+  [STATUS] success: Design completed successfully
+
+[3/8] 测试场景: 大跨度2D桁架
+  描述: 体育馆大跨度桁架
+  查询: 设计一个30米跨的2D桁架，高度4000mm，荷载5000N每平方米，材料Q345
+  预期挑战: 大跨度，挠度是主要问题
+  [INFO] 发送请求到API...
+  [OK] 测试完成 (耗时: 172.4秒)
+  [OK] 响应已保存: C:\Users\86177\Desktop\3D Truss Agent3.0\truss_agent\dqs_test_results\scenario_scenario_3_response.json
+  [STATUS] success: Design completed successfully
+
+[4/8] 测试场景: 小型3D网架
+  描述: 小型建筑网架
+  查询: 设计一个12米跨12米宽的3D网架，高度1800mm，荷载3000N每平方米，材料Q235
+  预期挑战: 3D网架，需要平衡双向刚度
+  [INFO] 发送请求到API...
+  [OK] 测试完成 (耗时: 266.2秒)
+  [OK] 响应已保存: C:\Users\86177\Desktop\3D Truss Agent3.0\truss_agent\dqs_test_results\scenario_scenario_4_response.json
+  [STATUS] success: Design completed successfully
+
+[5/8] 测试场景: 中型3D网架
+  描述: 中型展览馆网架
+  查询: 设计一个18米跨15米宽的3D网架，高度2700mm，荷载5000N每平方米，材料Q235
+  预期挑战: 非正方形网架，双向跨度不等
+  [INFO] 发送请求到API...
+  [OK] 测试完成 (耗时: 203.3秒)
+  [OK] 响应已保存: C:\Users\86177\Desktop\3D Truss Agent3.0\truss_agent\dqs_test_results\scenario_scenario_5_response.json
+  [STATUS] success: Design completed successfully
+
+[6/8] 测试场景: 大型3D网架
+  描述: 大型体育馆网架
+  查询: 设计一个30米跨20米宽的3D网架，高度4500mm，荷载6000N每平方米，材料Q345
+  预期挑战: 大型网架，高跨比约束和挠度控制
+  [INFO] 发送请求到API...
+  [OK] 测试完成 (耗时: 249.9秒)
+  [OK] 响应已保存: C:\Users\86177\Desktop\3D Truss Agent3.0\truss_agent\dqs_test_results\scenario_scenario_6_response.json
+  [STATUS] success: Design completed successfully
+
+[7/8] 测试场景: 重荷载2D桁架
+  描述: 重型设备厂房
+  查询: 设计一个20米跨的2D桁架，高度3000mm，荷载10000N每平方米，材料Q345
+  预期挑战: 重荷载，强度和截面积是关键
+  [INFO] 发送请求到API...
+  [OK] 测试完成 (耗时: 166.7秒)
+  [OK] 响应已保存: C:\Users\86177\Desktop\3D Truss Agent3.0\truss_agent\dqs_test_results\scenario_scenario_7_response.json
+  [STATUS] success: Design completed successfully
+
+[8/8] 测试场景: 轻荷载3D网架
+  描述: 轻型遮阳棚网架
+  查询: 设计一个15米跨10米宽的3D网架，高度2000mm，荷载2000N每平方米，材料Q235
+  预期挑战: 轻荷载，经济性优化空间大
+  [INFO] 发送请求到API...
+  [OK] 测试完成 (耗时: 354.1秒)
+  [OK] 响应已保存: C:\Users\86177\Desktop\3D Truss Agent3.0\truss_agent\dqs_test_results\scenario_scenario_8_response.json
+  [STATUS] success: Design completed successfully
+
+================================================================================
+  测试完成
+================================================================================
+总场景数: 8
+成功: 8
+失败: 0
+汇总文件: C:\Users\86177\Desktop\3D Truss Agent3.0\truss_agent\dqs_test_results\test_summary.json
+================================================================================

@@ -1,0 +1,36 @@
+
+ PRINT F    REACTION SOLUTIONS PER NODE
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 19.2     19.2     ***
+ ANSYS Mechanical Enterprise                       
+ 00000000  VERSION=WINDOWS x64   14:11:00  NOV 05, 2025 CP=      1.250
+
+                                                                               
+
+
+ 
+  ***** POST1 TOTAL REACTION SOLUTION LISTING *****                            
+ 
+  LOAD STEP=     1  SUBSTEP=     1                                             
+   TIME=    1.0000      LOAD CASE=   0                                         
+ 
+  THE FOLLOWING X,Y,Z SOLUTIONS ARE IN THE GLOBAL COORDINATE SYSTEM            
+ 
+    NODE       FX           FY           FZ    
+       1 -0.19281E-009  25000.       0.0000     
+       2                             0.0000     
+       3                             0.0000     
+       4                             0.0000     
+       5                             0.0000     
+       6                             0.0000     
+       7                25000.       0.0000     
+       8                             0.0000     
+       9                             0.0000     
+      10                             0.0000     
+      11                             0.0000     
+      12                             0.0000     
+      13                             0.0000     
+      14                             0.0000     
+
+ TOTAL VALUES
+ VALUE  -0.19281E-009  50000.       0.0000     

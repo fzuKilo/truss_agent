@@ -1,0 +1,521 @@
+📋 Truss Agent 4.0 - AutoCAD插件集成开发计划（简化版）
+
+版本: 4.0
+更新时间: 2025-11-18
+目标: AutoCAD原生插件集成 + 简洁交互界面
+
+================================================================================
+📊 当前状态 (3.0版本)
+================================================================================
+
+已完成 (Phase 1-6 + 4B.3-4): 98%
+  ✅ Phase 1-4: 基础流程、AI理解、智能优化、GB规范验证
+  ✅ Phase 5: 立体桁架核心功能（网架、空间桁架）
+  ✅ Phase 6: 输出优化（材料详情、用钢量、造价估算）
+  ✅ Phase 4B.3-4: 系统监控与文档完善
+  ✅ 2025-11-18: CAD尺寸标注优化、性能监控、健康检查、完整文档
+
+当前架构:
+  - 核心: Python + LangGraph工作流
+  - AI能力: DeepSeek LLM (NLU + 优化)
+  - 分析引擎: Ansys APDL
+  - 输出: AutoCAD DWG (COM接口)
+  - 交互: 命令行问答
+
+当前限制:
+  ❌ 独立运行，未集成到AutoCAD
+  ❌ 命令行交互，用户体验有限
+  ⚠️ 需要手动打开CAD文件查看结果
+
+================================================================================
+🎯 4.0版本目标（简化版）
+================================================================================
+
+核心目标:
+1. ✨ AutoCAD原生插件集成（.NET + Python后端）
+2. ✨ 简洁命令交互（AutoCAD命令行）
+3. ✨ 自动绘制结果到当前图纸
+4. ✨ 一键安装部署
+
+核心简化:
+  ❌ 不做实时动画和过程可视化
+  ❌ 不做云端协同
+  ❌ 不做复杂WPF界面
+  ✅ 聚焦核心功能：在CAD中启动设计并自动绘图
+
+技术路线:
+  Phase 8 → Phase 9（简化） → Phase 10（简化） → 端到端测试
+
+================================================================================
+🚀 Phase 8: Python后端服务化（1-2天）⭐⭐⭐⭐⭐
+================================================================================
+
+目标: 将现有Python工作流封装为简单的HTTP API服务
+
+Task 8.1: FastAPI基础服务器（0.5天）
+  新建: cad_plugin_server/main.py
+  功能:
+    - 创建FastAPI应用
+    - 配置CORS（允许本地调用）
+    - 启动服务 http://127.0.0.1:8000
+  验收: curl http://127.0.0.1:8000/health 返回OK
+
+Task 8.2: 设计API接口（1天）⭐ 核心
+  新建: cad_plugin_server/api/design_api.py
+
+  接口1: POST /api/design/run（同步设计）
+    请求:
+      {
+        "query": "设计一个24米x12米的网架",  // 自然语言
+        "mode": "nlu"  // 或 "manual"
+      }
+    响应:
+      {
+        "status": "success" / "error",
+        "truss_params": {...},
+        "analysis_result": {...},
+        "geometry": {
+          "nodes": [...],
+          "members": [...]
+        },
+        "summary": "设计完成，应力利用率36%..."
+      }
+
+  实现:
+    - 封装现有create_truss_design_workflow()
+    - 同步执行（简化，不需要异步）
+    - 超时设置（5分钟）
+    - 异常处理和错误返回
+
+  验收: Postman测试接口返回完整设计结果
+
+Task 8.3: 几何数据转换（0.5天）
+  新建: cad_plugin_server/services/geometry_service.py
+  功能:
+    - 提取节点坐标 (x, y, z)
+    - 提取杆件连接 (start_node, end_node)
+    - 转为JSON格式
+  验收: 几何数据格式正确，可被.NET解析
+
+Phase 8 达成效果:
+  ✅ Python后端简单HTTP服务运行
+  ✅ 一个核心API接口 /api/design/run
+  ✅ 同步返回完整设计结果
+
+================================================================================
+🎨 Phase 9: .NET插件开发（2-3天，简化版）⭐⭐⭐⭐⭐
+================================================================================
+
+目标: 开发简单的AutoCAD插件，只实现核心功能
+
+Task 9.1: 项目创建（0.5天）
+  工具: Visual Studio 2019/2022
+  步骤:
+    1. 创建 .NET Framework 4.8 类库项目
+    2. 引用AutoCAD .NET API（4个核心DLL）
+    3. 配置编译输出
+  验收: 编译成功，生成TrussDesignPlugin.dll
+
+Task 9.2: 核心命令实现（1-1.5天）⭐ 核心
+  新建: TrussDesignPlugin/Commands.cs
+
+  命令1: TRUSSDESIGN（主命令）
+    功能:
+      1. 提示用户输入设计需求
+      2. 调用Python后端API
+      3. 显示进度消息
+      4. 自动绘制结果到当前图纸
+      5. 显示设计摘要
+
+    流程:
+      用户输入 → HTTP调用 → 等待结果 → 绘制几何 → 完成提示
+
+  命令2: TRUSSHELP（帮助）
+    功能: 显示使用说明
+
+  验收:
+    - 在AutoCAD输入TRUSSDESIGN能触发
+    - 能成功调用Python后端
+    - 自动绘制结果
+
+Task 9.3: HTTP客户端（0.5天）
+  新建: TrussDesignPlugin/BackendClient.cs
+  功能:
+    - HttpClient封装
+    - 调用POST /api/design/run
+    - 超时处理（5分钟）
+    - 错误处理
+  验收: 能成功调用并解析JSON响应
+
+Task 9.4: 几何绘制（0.5天）
+  新建: TrussDesignPlugin/GeometryDrawer.cs
+  功能:
+    - 解析几何JSON数据
+    - 绘制节点（小圆Circle）
+    - 绘制杆件（直线Line）
+    - 创建图层（Truss-Nodes, Truss-Members）
+    - 缩放适配视图
+  验收:
+    - 桁架正确绘制到模型空间
+    - 图层组织清晰
+
+Task 9.5: 插件生命周期（0.5天）
+  新建: TrussDesignPlugin/PluginApplication.cs
+  功能:
+    - 插件加载初始化
+    - 检查Python后端连接
+    - 插件卸载清理
+  验收: AutoCAD加载和卸载正常
+
+Phase 9 达成效果:
+  ✅ AutoCAD插件成功开发
+  ✅ TRUSSDESIGN命令可用
+  ✅ 自动绘制结果到图纸
+  ✅ 简洁高效，无复杂UI
+
+================================================================================
+📦 Phase 10: 打包部署（1-2天，简化版）⭐⭐⭐
+================================================================================
+
+目标: 简单的一键安装方案
+
+Task 10.1: Python后端打包（0.5天）
+  工具: PyInstaller
+  步骤:
+    1. 创建简单的 build.spec
+    2. pyinstaller build.spec
+    3. 生成 TrussBackend.exe
+  配置:
+    - 单文件模式（--onefile）
+    - 隐藏控制台窗口
+  验收: 双击exe启动后端服务
+
+Task 10.2: 启动脚本（0.5天）
+  创建: start_backend.bat
+  功能:
+    - 启动Python后端
+    - 检测端口占用
+    - 后台运行
+  验收: 双击bat启动后端
+
+Task 10.3: 简单安装包（1天）
+  工具: 7-Zip自解压 或 批处理脚本
+
+  方案A: 批处理安装（推荐，简单）
+    创建: install.bat
+    功能:
+      1. 复制TrussBackend.exe到 C:\TrussAgent\
+      2. 复制TrussDesignPlugin.dll到AutoCAD插件目录
+      3. 创建开始菜单快捷方式
+      4. 提示用户在AutoCAD中执行NETLOAD
+    验收: 运行install.bat完成安装
+
+  方案B: Inno Setup安装（可选，更专业）
+    功能: 安装向导界面
+    验收: 双击Setup.exe完成安装
+
+Task 10.4: 用户手册（0.5天）
+  创建: INSTALL_GUIDE.txt
+  内容:
+    1. 安装步骤
+    2. 启动后端方法
+    3. AutoCAD中加载插件
+    4. 使用TRUSSDESIGN命令
+    5. 常见问题
+  验收: 文档清晰易懂
+
+Phase 10 达成效果:
+  ✅ 简单的安装包
+  ✅ 一键启动后端
+  ✅ 清晰的使用说明
+  ✅ 可分发给用户
+
+================================================================================
+🧪 最终测试（1天）
+================================================================================
+
+测试组1: 基础功能测试
+  - AutoCAD 2020/2022/2024版本兼容性
+  - TRUSSDESIGN命令正常工作
+  - 自动绘图正确
+
+测试组2: 设计流程测试
+  - 平面桁架（12m, 24m）
+  - 网架（12x12m, 24x12m）
+  - 自然语言输入准确
+  - 结果绘制正确
+
+测试组3: 异常测试
+  - Python后端未启动提示
+  - 网络超时处理
+  - 参数错误提示
+
+测试组4: 部署测试
+  - 干净系统安装
+  - 卸载无残留
+  - 使用文档验证
+
+最终验收:
+  ✅ 15个测试用例100%通过
+  ✅ 无严重bug
+  ✅ 安装简单
+  ✅ 使用便捷
+
+================================================================================
+📅 时间安排（简化版）
+================================================================================
+
+Phase 8: Python后端服务化          1-2天
+Phase 9: .NET插件开发（简化）      2-3天
+Phase 10: 打包部署（简化）         1-2天
+最终测试                           1天
+
+总计: 5-8天
+
+建议时间分配:
+  第1-2天:   Phase 8（后端API）
+  第3-5天:   Phase 9（插件开发）
+  第6-7天:   Phase 10（打包部署）
+  第8天:     最终测试
+
+快速路线（5天）: 最小可行产品
+标准路线（7天）: 含安装包（推荐）
+
+================================================================================
+🎯 达成效果
+================================================================================
+
+Phase 8 完成后:
+  ✅ Python后端提供简单HTTP API
+  ✅ 一个核心接口返回设计结果
+  效果: 后端服务化完成
+
+Phase 9 完成后:
+  ✅ AutoCAD插件开发完成
+  ✅ TRUSSDESIGN命令可用
+  ✅ 自动绘制到图纸
+  效果: 可在AutoCAD中使用AI设计
+
+Phase 10 完成后:
+  ✅ 简单安装包
+  ✅ 使用文档完整
+  效果: 可分发给用户使用
+
+最终测试完成后:
+  ✅ 功能完整可用
+  ✅ 多版本兼容
+  ✅ 简单易用
+  效果: Truss Agent 4.0 发布! 🎉
+
+================================================================================
+🎉 4.0 版本特性总结（简化版）
+================================================================================
+
+新增功能:
+  ✨ AutoCAD原生插件集成
+  ✨ TRUSSDESIGN命令（在CAD中直接使用）
+  ✨ 自动绘制结果到当前图纸
+  ✨ 简单HTTP API后端
+  ✨ 一键安装部署
+
+设计哲学:
+  ✅ 简单高效（无复杂UI）
+  ✅ 专注核心（自动绘图）
+  ✅ 易于部署（批处理安装）
+  ✅ 保持AI能力（NLU + 优化）
+
+保留功能:
+  ✅ 3.0版本所有核心功能
+  ✅ 平面桁架和立体桁架设计
+  ✅ AI自然语言理解
+  ✅ 智能混合优化
+  ✅ GB 50017规范验证
+  ✅ 用钢量与造价估算
+  ✅ 完整设计报告
+
+简化内容:
+  ❌ 不做实时动画
+  ❌ 不做复杂WPF界面
+  ❌ 不做云端协同
+  ❌ 不做WebSocket
+  ✅ 只做核心：命令 + 绘图
+
+技术亮点:
+  🌟 AutoCAD与AI的简洁集成
+  🌟 保持Python代码不变
+  🌟 .NET插件轻量（<500行代码）
+  🌟 HTTP通信简单可靠
+  🌟 自动绘图到图纸
+
+用户体验:
+  🎨 在CAD中输入TRUSSDESIGN即可
+  🎨 输入设计需求
+  🎨 等待1-3分钟
+  🎨 结果自动绘制到图纸
+  🎨 查看设计摘要
+
+================================================================================
+📊 与3.0版本对比
+================================================================================
+
+| 功能 | 3.0版本 | 4.0版本 | 提升 |
+|------|---------|---------|------|
+| 运行方式 | 独立程序 | AutoCAD插件 | ⬆️⬆️⬆️ |
+| 交互方式 | 命令行 | CAD命令 | ⬆️⬆️ |
+| 查看结果 | 打开DWG文件 | 自动绘制 | ⬆️⬆️⬆️ |
+| 部署方式 | 手动配置 | 批处理安装 | ⬆️⬆️ |
+| 代码复杂度 | 低 | 低（简化） | ✅ |
+
+================================================================================
+🔧 技术架构（简化版）
+================================================================================
+
+架构图:
+  AutoCAD .NET插件
+       ↓
+   HTTP请求（POST /api/design/run）
+       ↓
+  Python FastAPI服务
+       ↓
+  LangGraph工作流（现有代码）
+       ↓
+  返回几何数据（JSON）
+       ↓
+  .NET插件绘制到图纸
+
+优势:
+  - Python代码完全复用
+  - HTTP通信简单可靠
+  - 无需WebSocket和异步
+  - 插件代码量小（易维护）
+
+================================================================================
+💡 开发建议
+================================================================================
+
+最小可行产品（MVP, 5天）:
+  - Phase 8: 基础API（1天）
+  - Phase 9: 基础命令+绘图（3天）
+  - 测试（1天）
+
+推荐路线（7天）:
+  - Phase 8: 完整API（2天）
+  - Phase 9: 完整插件（3天）
+  - Phase 10: 安装包（1天）
+  - 测试（1天）
+
+技术风险（低）:
+  - HTTP通信：成熟技术，无风险
+  - .NET API：AutoCAD官方支持，示例丰富
+  - 简化设计：降低复杂度和风险
+
+================================================================================
+📝 核心代码示例
+================================================================================
+
+1. Python后端（简化版）
+
+```python
+# cad_plugin_server/main.py
+from fastapi import FastAPI
+from workflows.graph import create_truss_design_workflow
+from workflows.state import create_initial_state
+
+app = FastAPI()
+
+@app.post("/api/design/run")
+async def run_design(request: dict):
+    try:
+        # 创建工作流
+        workflow = create_truss_design_workflow()
+
+        # 创建初始状态
+        state = create_initial_state(
+            user_query=request.get("query", ""),
+            mode=request.get("mode", "nlu")
+        )
+
+        # 执行工作流
+        final_state = workflow.invoke(state)
+
+        # 提取结果
+        geometry = extract_geometry(final_state)
+
+        return {
+            "status": "success",
+            "geometry": geometry,
+            "summary": generate_summary(final_state)
+        }
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+def extract_geometry(state):
+    # 提取节点和杆件
+    return {
+        "nodes": [...],  # [{x, y, z}, ...]
+        "members": [...]  # [{start, end}, ...]
+    }
+```
+
+2. .NET插件（简化版）
+
+```csharp
+// Commands.cs
+[CommandMethod("TRUSSDESIGN")]
+public void TrussDesign()
+{
+    Editor ed = Application.DocumentManager.MdiActiveDocument.Editor;
+
+    // 1. 获取用户输入
+    PromptStringOptions pso = new PromptStringOptions("\n请输入设计需求: ");
+    pso.AllowSpaces = true;
+    PromptResult pr = ed.GetString(pso);
+    if (pr.Status != PromptStatus.OK) return;
+
+    // 2. 调用后端API
+    ed.WriteMessage("\n正在设计中，请稍候...");
+    var result = CallBackendAPI(pr.StringResult);
+
+    // 3. 绘制结果
+    DrawGeometry(result.geometry);
+
+    // 4. 显示摘要
+    ed.WriteMessage($"\n{result.summary}");
+}
+
+private dynamic CallBackendAPI(string query)
+{
+    var client = new HttpClient();
+    var payload = new { query = query, mode = "nlu" };
+    var json = JsonConvert.SerializeObject(payload);
+    var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+    var response = client.PostAsync(
+        "http://127.0.0.1:8000/api/design/run",
+        content
+    ).Result;
+
+    return JsonConvert.DeserializeObject<dynamic>(
+        response.Content.ReadAsStringAsync().Result
+    );
+}
+```
+
+================================================================================
+项目完成度预测:
+================================================================================
+
+当前 (2025-11-18): 98% (3.0完成)
+Phase 8 完成: 98.5%
+Phase 9 完成: 99%
+Phase 10 完成: 99.5%
+最终测试完成: 100% ✅✅✅
+
+================================================================================
+最后更新: 2025-11-18
+版本: 4.0 开发计划（简化版）
+维护者: Claude Code Assistant
+状态: 方案设计完成，待开发实施 ✅
+特点: 简洁高效，聚焦核心功能
+下一步: 开始 Phase 8 - Python后端API开发
+================================================================================

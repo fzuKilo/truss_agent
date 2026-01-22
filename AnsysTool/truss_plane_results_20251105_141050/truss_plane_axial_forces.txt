@@ -1,0 +1,48 @@
+
+ PRINT ELEMENT TABLE ITEMS PER ELEMENT
+
+ *** ANSYS - ENGINEERING ANALYSIS SYSTEM  RELEASE Release 19.2     19.2     ***
+ ANSYS Mechanical Enterprise                       
+ 00000000  VERSION=WINDOWS x64   14:11:00  NOV 05, 2025 CP=      1.266
+
+                                                                               
+
+
+ 
+  ***** POST1 ELEMENT TABLE LISTING *****                                      
+ 
+    STAT     CURRENT 
+    ELEM     AXIAL_F 
+       1   15625.     
+       2   25000.     
+       3   28125.     
+       4   25000.     
+       5   15625.     
+       6   0.0000     
+       7   0.0000     
+       8  -15625.     
+       9  -25000.     
+      10  -28125.     
+      11  -25000.     
+      12  -15625.     
+      13   0.0000     
+      14   15000.     
+      15   5000.0     
+      16  -5000.0     
+      17  -15000.     
+      18  -25000.     
+      19  -25000.     
+      20  -29481.     
+      21  -17689.     
+      22  -5896.2     
+      23   5896.2     
+      24   17689.     
+      25   29481.     
+
+ MINIMUM VALUES
+ ELEM         20
+ VALUE   -29481.     
+
+ MAXIMUM VALUES
+ ELEM         25
+ VALUE    29481.     
